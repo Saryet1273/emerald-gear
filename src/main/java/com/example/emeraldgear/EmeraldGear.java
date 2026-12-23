@@ -38,6 +38,10 @@ public class EmeraldGear implements ModInitializer {
         return new Item.Properties().tab(CreativeModeTab.TAB_COMBAT);
     }
 
+    static Item.Properties toolProps() {
+        return new Item.Properties().tab(CreativeModeTab.TAB_TOOLS);
+    }
+
     static void add(String name, Item item) {
         Registry.register(Registry.ITEM, new ResourceLocation("emeraldgear", name), item);
     }
@@ -45,6 +49,11 @@ public class EmeraldGear implements ModInitializer {
     @Override
     public void onInitialize() {
         add("emerald_sword", new SwordItem(TIER, 3, -2.4f, props()));
+        // У этих классов закрытый конструктор, поэтому в конце стоит {}
+        add("emerald_pickaxe", new PickaxeItem(TIER, 1, -2.8f, toolProps()) {});
+        add("emerald_axe", new AxeItem(TIER, 5.0f, -3.0f, toolProps()) {});
+        add("emerald_shovel", new ShovelItem(TIER, 1.5f, -3.0f, toolProps()));
+        add("emerald_hoe", new HoeItem(TIER, -3, 0.0f, toolProps()) {});
         add("emerald_helmet", new ArmorItem(ARMOR, EquipmentSlot.HEAD, props()));
         add("emerald_chestplate", new ArmorItem(ARMOR, EquipmentSlot.CHEST, props()));
         add("emerald_leggings", new ArmorItem(ARMOR, EquipmentSlot.LEGS, props()));

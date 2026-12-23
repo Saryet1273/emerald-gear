@@ -1,0 +1,34 @@
+{
+ "parent": "minecraft:recipes/root",
+ "criteria": {
+  "emerald": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "minecraft:emerald"
+      ]
+     }
+    ]
+   }
+  },
+  "known": {
+   "trigger": "minecraft:recipe_unlocked",
+   "conditions": {
+    "recipe": "emeraldgear:emerald_sword"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "emerald",
+   "known"
+  ]
+ ],
+ "rewards": {
+  "recipes": [
+   "emeraldgear:emerald_sword"
+  ]
+ }
+}
